@@ -13,7 +13,7 @@ We decoded all 33 VerdeNFC templates byte by byte before designing this:
 - **The grower Roast·Grind·Brew cards are near-identical curves.** All 13 share the same roast-phase structure; they differ mainly in batch size (50 g vs 80 g), small timing bytes, and one (Alfaro) in the grind record. Selling them in 2026 as thirteen different coffees would be a lie the original marketing already told once.
 - **The "Universal" roast series is the honest generic product.** Light / Medium / Dark genuinely differ: light is gentler and shortest, dark runs longest, exactly as labelled. The 80 g universal covers batch roasting.
 - **Grind & Brew and Brew were always generic.** Two pot sizes, two brew heats. They just needed today's words.
-- **The named single-origin roast cards** (Postcard, The Wave, Flash Pump, Ojo de Aqua, Monpaka, and the roast versions of the grower cards) sit between medium and dark in their timing/power envelopes. Flash Pump and Ojo de Aqua run longest (their stat byte reads 60 min). The five named roasts have their own Special roasts group; the grower roast cards stay in the archive.
+- **The named single-origin roast cards** (Postcard, The Wave, Flash Pump, Ojo de Agua, Monpaka, and the roast versions of the grower cards) sit between medium and dark in their timing/power envelopes. Flash Pump and Ojo de Agua run longest (their stat byte reads 60 min). The five named roasts sit at the bottom of Roast only, under From the owner community; the grower roast cards stay in the archive.
 
 ## The menu (what the app shows)
 
@@ -24,7 +24,7 @@ We decoded all 33 VerdeNFC templates byte by byte before designing this:
 | **Full Pot** · 80 g · 900 ml · balanced | The everyday default, any modern green beans | Tavares / Brazil 80 g (2) |
 | **Half Pot** · 50 g · 600 ml · balanced | One or two people, no waste | Tavares / Brazil 50 g (1) |
 | **Big Pot** · 90 g · 1 L · grinds 75 s | A full litre; the longer grind clears the beans | Tavares / Brazil 80 g (2), grind set to 75 s |
-| **Overnight** · brews in 10 h | Roast tonight, wake to brewed coffee; sets the pause automatically | Tavares Night (12) |
+| **Full Pot + Start later** · brews in 10 h | Roast tonight, wake to brewed coffee. Not its own row: the Start later switch on Full Pot writes this card | Tavares Night (12) |
 
 ### Roast only: beans for later or another brewer
 
@@ -45,11 +45,11 @@ Owners asked for these by name, so they are back in the menu in their own group,
 | **Postcard** · 50 g · medium to dark | Postcard (45) |
 | **Monpaka** · 80 g · medium to dark | Monpaka (49) |
 | **Flash Pump** · 80 g · long and dark | Flash Pump (47) |
-| **Ojo de Aqua** · 80 g · long and dark | Ojo de Aqua (48) |
+| **Ojo de Agua** · 80 g · long and dark | Ojo de Aqua (48; the app uses the Spanish spelling, Agua) |
 
 ### Grind time
 
-Any drink that grinds (Roast · Grind · Brew, Grind & Brew, Grind Only) offers 45, 60 or 75 seconds. It writes bytes 39 and 40 (see `NFC-PROTOCOL.md`). Rule of thumb from the owner community: 50 g of beans 45 s, 70 g 60 s, 90 g 75 s. A grind that stops early leaves beans on the grinder and spoils the pot. Picking a drink resets the grind to that card's own value (Big Pot sets 75 s).
+Any drink that grinds (Roast, grind and brew; Grind and brew, which includes Grind Only) offers 45, 60 or 75 seconds. It writes bytes 39 and 40 (see `NFC-PROTOCOL.md`). Rule of thumb from the owner community: 50 g of beans 45 s, 70 g 60 s, 90 g 75 s. A grind that stops early leaves beans on the grinder and spoils the pot. Picking a drink resets the grind to that card's own value (Big Pot sets 75 s).
 
 ### Already-roasted beans
 

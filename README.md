@@ -50,10 +50,10 @@ flowchart LR
 |---|---|
 | **Full Pot** | Green beans in, about 900 ml of coffee out |
 | **Half Pot** | Smaller batch, about 600 ml |
-| **Overnight** | Roasts tonight, brews 10 hours later |
+| **Start later** | Any full pot, roasted tonight and brewed 10 hours later |
 | **Light, Medium, Dark Roast** | Roasts only, so you can grind and brew later |
-| **Grind and Brew** | For beans that are already roasted |
-| **Grind Only, Hot Brew, Gentle Brew** | One step at a time |
+| **Grind and Brew, Grind Only** | For beans that are already roasted |
+| **Hot Brew, Gentle Brew** | For coffee that is already ground |
 | **Care cards** | Descale, clean the grinder, reset the air filter count |
 
 You can also set a wait between roasting and brewing, from 1 minute to 24 hours, and check or copy any card you already have with **What's on this card?**

@@ -18,7 +18,7 @@ Three touches from a cold start to a verified card: open, tap, hold.
 
 | Need | Where |
 |---|---|
-| Another drink, roast level, pause after roast | Tap the summary line: drink sheet. The last pick is remembered |
+| Another drink, roast level, pause after roast | Tap the summary line: card picker. Step 1 asks what goes in (Roast, grind and brew; Roast only; Grind and brew; Brew only). Step 2 lists that mode's cards as full-width rows with a check on the pick, Start later and grind time under them, and Use this card at the bottom. Nothing changes until Use this card. The last pick is remembered |
 | What's on this card?, copy it | "What's on this card?" under the button |
 | Care cards (descale, clean grinder, reset filter) | More, hold to confirm |
 | Single-use cards, haptics, demo mode | More, switches |
