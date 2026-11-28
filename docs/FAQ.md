@@ -5,7 +5,7 @@ For owners. Short answers first, detail where it matters. Protocol depth lives i
 ## The basics
 
 **What does this app do?**
-It writes small NFC cards that tell a Bonaverde Berlin coffee machine what to do: roast, grind and brew a pot; roast only; grind; brew; and the maintenance jobs (air filter reset, grinder clean, descale). You pick from a plain menu (Full Pot, Medium Roast, Overnight), hold a blank card to your phone, then scan that card on the machine.
+It writes small NFC cards that tell a Bonaverde Berlin coffee machine what to do: roast, grind and brew a pot; roast only; grind; brew; and the maintenance jobs (air filter reset, grinder clean, descale). You pick what goes in the machine (green beans, roasted beans or ground coffee), then the card (Full Pot, Medium Roast and so on), hold a blank card to your phone, then scan that card on the machine.
 
 **Why does this exist?**
 Bonaverde went insolvent and its cloud, shop and app died with it. The machine refuses to run without a valid NFC card, and the original cards were locked to coffees the company sold. Owners reverse-engineered the cards (see `docs/CREDITS.md`) so the machines could live. This app is a modern front-end for that community work.
@@ -41,11 +41,11 @@ Into the mapping, where they belong. Those pouches were sold by a marketplace th
 **Which roast do I pick for beans I bought today?**
 Full journey: Full Pot or Half Pot for almost everything. Roasting only: Light for delicate washed beans (Ethiopia, Kenya), Medium as the default, Dark for Brazil, Sumatra, decaf and milk drinks, Full Batch for a bigger medium batch.
 
-**What is Overnight?**
-It roasts when you write the evening card session, then the machine pauses (10 hours, set for you) before grinding and brewing. Roast tonight, coffee when you wake.
+**What is Start later? Where did Overnight go?**
+Overnight is now Start later. Choose Roast, grind and brew, pick a pot and turn on Start later. The machine roasts right away, then pauses (10 hours unless you change it) before grinding and brewing. Roast tonight, coffee when you wake. Full Pot with Start later writes exactly the old Overnight card.
 
 **Can I change the pause myself?**
-Yes, the slider under the menu (full journey only). Steps get coarser the further out you go: minutes up to 2 hours, then 5-minute, then 15-minute steps, up to 24 hours. That stepping is inherited from VerdeNFC because the community found it matches how people actually use it.
+Yes, turn on Start later and use the slider (Roast, grind and brew only; the machine only pauses on full-journey cards). Steps get coarser the further out you go: minutes up to 2 hours, then 5-minute, then 15-minute steps, up to 24 hours. That stepping is inherited from VerdeNFC because the community found it matches how people actually use it.
 
 ## The app
 
@@ -79,7 +79,7 @@ In the app: More, Owner guides, Berlin manuals. It opens the owner site's page w
 Pick a longer grind time when you choose the drink: 45 s for about 50 g of beans, 60 s for 70 g, 75 s for 90 g. Big Pot (90 g, 1 L) sets 75 s for you.
 
 **Where are The Wave and the other named roasts?**
-Under Special roasts when you choose a drink: The Wave, Postcard, Monpaka, Flash Pump and Ojo de Aqua.
+Choose Roast only, then look under From the owner community at the bottom: The Wave, Postcard, Monpaka, Flash Pump and Ojo de Agua.
 
 **What replaces the air filter?**
 Owners use a JUWEL bioCarb XL activated carbon sponge from an aquarium shop, cut in half. Change it about every 30 roasts (the yellow light), then write and scan a Reset Air Filter card.
