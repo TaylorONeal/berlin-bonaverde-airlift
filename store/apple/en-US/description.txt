@@ -23,7 +23,7 @@ WHAT YOU NEED
 • A Bonaverde Berlin roast, grind and brew coffee machine.
 • Blank MIFARE Ultralight EV1 cards or stickers.
 • Your own green coffee beans.
-• An iPhone or Android phone with NFC.
+• An iPhone with NFC.
 
 MADE BY OWNERS, FOR OWNERS
 We love fresh-roasted coffee and the growers behind it, especially the small co-ops in places like Guatemala. Berlin Airlift is built by the community so every Berlin can keep roasting, grinding and brewing.
