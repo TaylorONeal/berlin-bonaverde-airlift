@@ -30,7 +30,9 @@ Apple rejected iOS 1.0.1 (build 2) on Dec 4, 2026, for three reasons:
 
 1. **2.1(a), bug.** "Write a card" showed an error on an iPad. iPads have no NFC, and an iPhone-only app still installs on them. Fixed in 1.0.2: the app now requires NFC to install on iOS, and a device without it gets a plain explanation.
 2. **2.1, information needed.** Apple wants a video, filmed on a real iPhone, of the app writing and reading a card and the machine taking it. Still to record. Link it in App Review Information, then reply to Apple's message.
-3. **2.3.10, metadata.** The description named another platform. The App Store description now says "An iPhone with NFC" and nothing else.
+3. **2.3.10, metadata.** The description named another platform. The App Store description now says "An iPhone with NFC" and nothing else. That text is saved in App Store Connect (checked Dec 24). The in-app Help also named the other platform on iPhone; it now names only iPhones there.
+
+Build 1.0.2 (3) has neither code fix and has expired in TestFlight. Make a new build, install it, film the video with it, then attach it to the version and resubmit.
 
 ## Open
 

@@ -1,6 +1,7 @@
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { HELP } from '../../content/help';
 import { HelpSheet } from '../HelpSheet';
 
 const metrics = { frame: { x: 0, y: 0, width: 390, height: 844 }, insets: { top: 47, left: 0, right: 0, bottom: 34 } };
@@ -18,6 +19,13 @@ it('names the exact card to buy and the look-alikes to avoid', async () => {
   await fireEvent.press(screen.getByText('Which cards look right but are wrong?'));
   expect(screen.getByText(/NTAG213, NTAG215, NTAG216/)).toBeTruthy();
   expect(screen.getByText(/MIFARE Classic 1K/)).toBeTruthy();
+});
+
+it('never names another phone platform on iPhone', () => {
+  // Jest runs as iOS here, so this is the text an App Store reviewer sees.
+  const text = JSON.stringify(HELP);
+  expect(text).toMatch(/top back of your iPhone/);
+  expect(text).not.toMatch(/android|google/i);
 });
 
 it('explains the lights, the filter, descaling and old cards', async () => {

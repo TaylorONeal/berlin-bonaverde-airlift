@@ -6,6 +6,14 @@
  * and owner tips, both from the community site bonaverde-berlin.org. Written in our own words.
  */
 
+import { Platform } from 'react-native';
+
+/** Each store's build names only its own phones (App Review guideline 2.3.10). */
+const WHERE_TO_HOLD =
+  Platform.OS === 'ios'
+    ? 'Hold the card flat on the top back of your iPhone and keep it still until the phone buzzes.'
+    : 'Hold the card flat on the middle of the back of your phone, where most Android phones read cards, and keep it still until the phone buzzes.';
+
 /** Shown first on Home so nobody installs this without the machine. */
 export const OWNER_BADGE = 'For Bonaverde Berlin owners';
 
@@ -74,7 +82,7 @@ export const HELP: readonly HelpTopic[] = [
   {
     q: 'The card did not work',
     a: [
-      'Hold the card flat on the top back of your phone (iPhone) or the middle of the back (most Android phones) and keep it still until the phone buzzes.',
+      WHERE_TO_HOLD,
       'If it still fails, try a new blank card. Some cards get locked and can never be written again.',
       'Use What\'s on this card? to check a card that already has a drink on it. It tells you if your machine will take it.',
     ],
