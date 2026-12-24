@@ -2,6 +2,6 @@ Thank you for the review. Version 1.0.2 addresses all three points.
 
 1. Guideline 2.1(a): Berlin Airlift needs NFC to read and write cards, and iPad has no NFC. The app now lists NFC as a required device capability, so it is no longer offered on iPad, and a device without NFC gets a plain explanation instead of an error.
 
-2. Guideline 2.1, information needed: the demo video is linked in App Review Information. It was filmed on a physical iPhone and shows the app writing and reading an NFC card and the Bonaverde Berlin coffee machine taking that card and starting. The card is the only link between the app and the machine; there is no other pairing step.
+2. Guideline 2.1, information needed: the demo video is linked in App Review Information. [Confirm before sending, and edit to match the video: it shows the app on a physical iPhone writing and reading an NFC card, and the Bonaverde Berlin coffee machine taking that card and starting.] The card is the only link between the app and the machine; there is no other pairing step.
 
 3. Guideline 2.3.10: references to other platforms are removed from the description and from Help inside the app.

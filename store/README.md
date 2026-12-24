@@ -45,7 +45,7 @@ Everything the App Store and Google Play ask for, in one place, ready to paste. 
 Paste-ready text in `apple/review/`:
 
 - `notes.txt` goes in App Store Connect > App Review Information > Notes. It explains the card and machine, that the card is the only "pairing", what a reviewer can open without a card, and why the app is not on iPad.
-- `reply-1.0.2.txt` is the reply to the Dec 2026 rejection of 1.0.1 (guidelines 2.1(a), 2.1 and 2.3.10). Send it only after the demo video is linked in App Review Information.
+- `reply-1.0.2.txt` is the reply to the Dec 2026 rejection of 1.0.1 (guidelines 2.1(a), 2.1 and 2.3.10). Both files have a bracketed part about the demo video: fill it in from the real video, then delete the brackets. Send the reply only after the video is linked in App Review Information.
 
 Apple asked for a demo video filmed on a physical iPhone that shows the iPhone, a card and the machine together: writing a card, reading it back, and the machine taking it. A screen recording alone is not enough. It is still to record.
 

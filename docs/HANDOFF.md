@@ -22,7 +22,8 @@ Berlin Airlift is a free, open-source app (Apache 2.0) for owners of the Bonaver
 - Google Play: 1.0.2 (version code 6, the two-step card picker) is live in production since Nov 28. Managed publishing is off, so an approved update goes live by itself.
 - App Store: nothing is live yet. 1.0.1 (build 2) was rejected on Dec 4 (below). 1.0.2 (build 4, from main `76a22a4`, with both App Review fixes) is uploaded and processed in TestFlight. It is not attached to a version or submitted.
 - TestFlight has no internal tester group yet. Whoever films the review video needs one with their Apple ID in it.
-- Paste-ready App Review notes and the reply to Apple are in `store/apple/review/`.
+- Paste-ready App Review notes and the reply to Apple are in `store/apple/review/`. Their demo video parts are placeholders until a real video exists.
+- The maintainer can't film until about March 2027. The other route is a Bonaverde Berlin owner with an iPhone filming it from an external TestFlight build. A TestFlight build lasts 90 days, and from April 2027 new uploads need the iOS 27 SDK, so a March video may need a new build first.
 
 ## App Review, December 2026
 

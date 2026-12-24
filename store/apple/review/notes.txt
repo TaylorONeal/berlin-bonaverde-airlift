@@ -4,7 +4,7 @@ HARDWARE
 The app works with one machine, the Bonaverde Berlin, through blank MIFARE Ultralight EV1 NFC cards (chip MF0UL11). The card is the only link between the iPhone and the machine. There is no Bluetooth, Wi-Fi, account or other pairing: the iPhone writes a card, and the machine reads it when the card is put in its slot.
 
 DEMO VIDEO
-The video linked in this section was filmed on a physical iPhone with version 1.0.2. It shows, in one take: the iPhone, a blank card and the machine together; writing a card with Write a card; reading it back with What's on this card?; and the machine taking the card and starting.
+[Add before submitting: the link to the demo video, filmed on a physical iPhone running version 1.0.2. It must show the iPhone, a blank card and the machine together; writing a card with Write a card; reading it back with What's on this card?; and the machine taking the card and starting. Describe only what the final video really shows.]
 
 WHAT YOU CAN TEST WITHOUT A CARD OR THE MACHINE
 - Home: the card picker. Choose what goes in the machine first (green beans, roasted beans or ground coffee), then a card.
