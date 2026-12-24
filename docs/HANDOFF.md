@@ -24,6 +24,14 @@ Berlin Airlift is a free, open-source app (Apache 2.0) for owners of the Bonaver
 - Internal testing is active with one tester list. The store build installs from Play and opens on a real Android phone; all sheets open and close.
 - App Store: version 1.0 is still in Prepare for Submission.
 
+## App Review, December 2026
+
+Apple rejected iOS 1.0.1 (build 2) on Dec 4, 2026, for three reasons:
+
+1. **2.1(a), bug.** "Write a card" showed an error on an iPad. iPads have no NFC, and an iPhone-only app still installs on them. Fixed in 1.0.2: the app now requires NFC to install on iOS, and a device without it gets a plain explanation.
+2. **2.1, information needed.** Apple wants a video, filmed on a real iPhone, of the app writing and reading a card and the machine taking it. Still to record. Link it in App Review Information, then reply to Apple's message.
+3. **2.3.10, metadata.** The description named another platform. The App Store description now says "An iPhone with NFC" and nothing else.
+
 ## Open
 
 1. **Real device card test.** Write and read a blank MIFARE Ultralight EV1 card on a real phone with a store build, and brew with it. This has not been done yet. The app can't yet tell a blank NTAG from a blank EV1, so a chip check via GET_VERSION waits until the bytes are confirmed on a device.

@@ -9,7 +9,7 @@ export interface CardSession {
 }
 
 export type CardErrorCode =
-  | 'no-nfc'        // phone has no NFC
+  | 'no-nfc'        // device has no NFC (iPads, older phones)
   | 'nfc-off'       // NFC is switched off (Android)
   | 'cancelled'     // person closed the scan sheet
   | 'card-moved'    // card left the phone mid-way
@@ -36,7 +36,7 @@ export interface CardAdapter {
 
 /** Plain-language line for each error, used on screen. */
 export const CARD_ERROR_TEXT: Record<CardErrorCode, string> = {
-  'no-nfc': "This phone can't read cards. Berlin Airlift needs a phone with NFC.",
+  'no-nfc': "This device can't read or write cards. Berlin Airlift needs a phone with NFC.",
   'nfc-off': 'Turn on NFC in Settings, then try again.',
   cancelled: 'No problem. Tap again when your card is ready.',
   'card-moved': 'The card moved away. Hold it still and try again.',

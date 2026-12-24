@@ -11,7 +11,8 @@
       "bundleIdentifier": "com.berlinairlift.app",
       "buildNumber": "1",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "UIRequiredDeviceCapabilities": ["arm64", "nfc"]
       }
     },
     "android": {

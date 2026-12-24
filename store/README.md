@@ -11,7 +11,7 @@ Everything the App Store and Google Play ask for, in one place, ready to paste. 
 | Version | 1.0.0 | 1.0.0 |
 | Price | Free, no in-app purchases | Free, no in-app purchases, no ads |
 | Category | Food & Drink (secondary: Utilities) | Food & Drink |
-| Devices | iPhone only (no iPad) | Phones with NFC |
+| Devices | iPhones with NFC (`UIRequiredDeviceCapabilities` keeps it off iPads) | Phones with NFC |
 | Copyright | 2026 Berlin Airlift contributors | |
 | Support URL | GitHub issues for this repo | same |
 | Privacy URL | PRIVACY.md in this repo | same |

@@ -40,6 +40,10 @@ export const nfcManagerAdapter: CardAdapter = {
   },
 
   async withCard(prompt, work) {
+    // An iPad, an iPod touch or an old phone has no NFC, and an Android phone may have it
+    // switched off. Say so in plain words instead of failing inside the NFC library.
+    const available = await this.availability();
+    if (available !== 'ready') throw new CardError(available);
     await ensureStarted();
     const ios = Platform.OS === 'ios';
     try {
