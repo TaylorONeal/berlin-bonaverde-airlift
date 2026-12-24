@@ -1,6 +1,6 @@
 # Handoff: Berlin Airlift store launch
 
-Written Nov 12, 2026 and updated Nov 18, 2026, so a fresh session can pick this up from this file alone.
+Written Nov 12, 2026 and updated Dec 24, 2026, so a fresh session can pick this up from this file alone.
 Private details (account names, ids, console pages) are in private notes kept outside the repo. Ask the maintainer for them before any store or CI step.
 
 ## What this is
@@ -14,15 +14,15 @@ Berlin Airlift is a free, open-source app (Apache 2.0) for owners of the Bonaver
 - Icon: coffee bean on a green parachute, dark glow. Source in `tools/app-icon/make_icons.py`.
 - Store kit in `store/`: listing text for both stores, privacy answers, review notes, 8 screenshot frames per store plus a Play feature graphic (`tools/store-screenshots`). ASO notes in `docs/gtm/aso-2026-11-12.md`.
 - CI: `codemagic.yaml` has `ios-release` (TestFlight) and `android-release` (Play internal track, draft). Both run on `v*` tags or a manual start, and neither submits for review.
-- Apple: bundle id registered with NFC Tag Reading. App Store Connect record "Berlin Airlift for Bonaverde", version 1.0 in Prepare for Submission. Its id is set in `codemagic.yaml`.
+- Apple: bundle id registered with NFC Tag Reading. App Store Connect record "Berlin Airlift for Bonaverde". Its id is set in `codemagic.yaml`.
 - Google Play: app created. Store listing (text, icon, feature graphic, 8 screenshots) saved. App content all done: privacy policy, no ads, no sign-in, 18+, Data safety (no data), content rating (rated 3+), Advertising ID No, Government No, Financial and Health No, trader status set. Category Food & Drink. The dashboard setup checklist is complete.
 
-## Status on Nov 18, 2026
+## Status on Dec 24, 2026
 
-- Google Play: version 1.0.0 is published to production in all countries (first public build, version code 2). An update with the layout fixes (version code 4) was sent for review on Nov 18. Managed publishing is on, so an approved update waits for the maintainer's publish.
-- Play publishing access and the Codemagic `google_play` secret are in place. `android-release` has run several times and uploads to the internal track.
-- Internal testing is active with one tester list. The store build installs from Play and opens on a real Android phone; all sheets open and close.
-- App Store: version 1.0 is still in Prepare for Submission.
+- Google Play: 1.0.2 (version code 6, the two-step card picker) is live in production since Nov 28. Managed publishing is off, so an approved update goes live by itself.
+- App Store: nothing is live yet. 1.0.1 (build 2) was rejected on Dec 4 (below). 1.0.2 (build 4, from main `76a22a4`, with both App Review fixes) is uploaded and processed in TestFlight. It is not attached to a version or submitted.
+- TestFlight has no internal tester group yet. Whoever films the review video needs one with their Apple ID in it.
+- Paste-ready App Review notes and the reply to Apple are in `store/apple/review/`.
 
 ## App Review, December 2026
 
@@ -32,14 +32,14 @@ Apple rejected iOS 1.0.1 (build 2) on Dec 4, 2026, for three reasons:
 2. **2.1, information needed.** Apple wants a video, filmed on a real iPhone, of the app writing and reading a card and the machine taking it. Still to record. Link it in App Review Information, then reply to Apple's message.
 3. **2.3.10, metadata.** The description named another platform. The App Store description now says "An iPhone with NFC" and nothing else. That text is saved in App Store Connect (checked Dec 24). The in-app Help also named the other platform on iPhone; it now names only iPhones there.
 
-Build 1.0.2 (3) has neither code fix and has expired in TestFlight. Make a new build, install it, film the video with it, then attach it to the version and resubmit.
+Build 1.0.2 (3) has neither code fix and has expired in TestFlight. Build 1.0.2 (4) has both. Install build 4 from TestFlight, film the video with it, link the video in App Review Information, attach build 4 to version 1.0.2, paste `store/apple/review/notes.txt`, then reply to Apple with `store/apple/review/reply-1.0.2.txt` and resubmit. Replying and submitting are the maintainer's clicks.
 
 ## Open
 
 1. **Real device card test.** Write and read a blank MIFARE Ultralight EV1 card on a real phone with a store build, and brew with it. This has not been done yet. The app can't yet tell a blank NTAG from a blank EV1, so a chip check via GET_VERSION waits until the bytes are confirmed on a device.
 2. **Real screenshots and review video.** The store frames still come from the web preview. Replace them with real device captures (the write, done and read frames need a real card), and record an App Review video of a card write.
-3. **iOS release.** Run `ios-release` (okay the cost first), then prepare the App Store version. "Submit for Review" is the maintainer's own click.
-4. **Portrait feature flag.** Play warns that the app requires `android.hardware.screen.portrait`. Mark it optional in the Android manifest so more devices can install.
+3. **iOS resubmission.** See App Review above. Before submitting, paste the current `store/apple/en-US/description.txt` into the version: its "how it works" lines now describe the two-step picker and Start later instead of the old Overnight drink.
+4. **Portrait feature flag.** Play warns that the app requires `android.hardware.screen.portrait`. `app/plugins/withOptionalPortrait.js` marks it optional; it ships with the next Android build.
 5. **First-user friction hunt.** Not run yet for this app.
 6. **Move the iOS build to Xcode 27 before April 2027.** App Store Connect accepted build 1 with warning ITMS-90725: it was built with the iOS 26.5 SDK, and from April 2027 uploads must use the iOS 27 SDK (Xcode 27 or later). The pin is `environment.xcode` in `codemagic.yaml`. Do this after 1.0 is through App Review, and check first that the Expo version builds on Xcode 27.
 
@@ -47,6 +47,8 @@ Build 1.0.2 (3) has neither code fix and has expired in TestFlight. Make a new b
 
 - An `android-release` upload through the Play API also sends any changes waiting in Publishing overview for review. Check that nothing is pending there before starting a build, or expect them to be submitted.
 - A blank release-notes placeholder is fine for internal testing, but production needs real notes per language.
+- App Review guideline 2.3.10 covers text inside the app too, not only the listing. Search the app source for other platform names before an iOS submission.
+- A store listing text change needs no new build. Android behaviour changes (like the portrait flag) do.
 
 ## Decisions made
 
@@ -62,6 +64,6 @@ Build 1.0.2 (3) has neither code fix and has expired in TestFlight. Make a new b
 
 ## Next 3 steps
 
-1. With a blank MIFARE Ultralight EV1 card and an Android phone on the internal track, write and read a card, capture the eight store screens, and record the write for App Review.
-2. Rebuild the store frames from those captures (`tools/store-screenshots`) and replace the Play and App Store screenshots.
-3. Publish the approved Android update, then take iOS through `ios-release` to a ready-to-submit version.
+1. With build 1.0.2 (4) from TestFlight, a blank MIFARE Ultralight EV1 card and the machine, write a card, read it back and brew with it. If that works, film Apple's demo video (iPhone, card and machine in frame) and capture real store screens in the same session.
+2. Resubmit iOS 1.0.2 with the video link, the review notes and the reply in `store/apple/review/`.
+3. Paste the updated Play full description, then rebuild the store frames from real captures (`tools/store-screenshots`).

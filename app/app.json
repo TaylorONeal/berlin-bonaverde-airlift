@@ -41,7 +41,8 @@
           "includeNdefEntitlement": false
         }
       ],
-      "expo-font"
+      "expo-font",
+      "./plugins/withOptionalPortrait"
     ]
   }
 }
