@@ -5,13 +5,13 @@ Your Berlin still works. It just needs a card.
 Berlin Airlift is a free, community-made app that writes the NFC cards the Bonaverde Berlin coffee machine reads to roast, grind and brew. Same machine, same green beans (some owners write it Bona Verde), and a simple way to keep it going.
 
 HOW IT WORKS
-• Pick a drink, like Full Pot, Half Pot or Overnight.
+• Choose what goes in the machine (green beans, roasted beans or ground coffee), then pick a card, like Full Pot or Half Pot.
 • Tap Write a card and hold a blank card to your phone.
 • Put the card in your Berlin and press its button.
 
 WHAT YOU CAN DO
 • Write cards to roast, grind and brew, or any one of those on its own.
-• Pick light, medium or dark roasts, or roast tonight and brew in the morning.
+• Pick light, medium or dark roasts, or roast now and brew a full pot up to 24 hours later.
 • Choose reusable cards or single-use cards like the originals.
 • Check what is on a card you already have, and copy it to a blank one.
 • Write care cards: descale, clean the grinder, reset the air filter count.

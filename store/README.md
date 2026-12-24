@@ -8,7 +8,7 @@ Everything the App Store and Google Play ask for, in one place, ready to paste. 
 |---|---|---|
 | Name | Berlin Airlift for Bonaverde | Berlin Airlift: Coffee Cards |
 | Bundle id / package | com.berlinairlift.app | com.berlinairlift.app |
-| Version | 1.0.0 | 1.0.0 |
+| Version | 1.0.2 (not yet released) | 1.0.2 (live) |
 | Price | Free, no in-app purchases | Free, no in-app purchases, no ads |
 | Category | Food & Drink (secondary: Utilities) | Food & Drink |
 | Devices | iPhones with NFC (`UIRequiredDeviceCapabilities` keeps it off iPads) | Phones with NFC |
@@ -42,15 +42,12 @@ Everything the App Store and Google Play ask for, in one place, ready to paste. 
 
 ## Notes for App Review
 
-> Berlin Airlift writes and reads the small NFC cards that the Bonaverde Berlin coffee machine needs before it will roast, grind and brew. The company that sold the cards closed in 2019, so owners write their own.
->
-> Testing needs a blank MIFARE Ultralight EV1 card, which most reviewers will not have. The attached video shows the full flow on an iPhone: pick a drink, tap Write a card, hold a blank card to the phone, and check the card with "What's on this card?".
->
-> Without a card you can still open every screen: the drink picker, Help (which card to buy), More (care cards, settings, About, credits). Tapping Write a card opens the system NFC sheet.
->
-> The app is free and open source, has no account, no ads, no analytics and makes no network requests. "Bonaverde" appears only to say which machine the app works with; the listing and the app carry a notice that this is an independent community project.
+Paste-ready text in `apple/review/`:
 
-The review video is still to record on a real iPhone with a real card (see the release checklist below).
+- `notes.txt` goes in App Store Connect > App Review Information > Notes. It explains the card and machine, that the card is the only "pairing", what a reviewer can open without a card, and why the app is not on iPad.
+- `reply-1.0.2.txt` is the reply to the Dec 2026 rejection of 1.0.1 (guidelines 2.1(a), 2.1 and 2.3.10). Both files have a bracketed part about the demo video: fill it in from the real video, then delete the brackets. Send the reply only after the video is linked in App Review Information.
+
+Apple asked for a demo video filmed on a physical iPhone that shows the iPhone, a card and the machine together: writing a card, reading it back, and the machine taking it. A screen recording alone is not enough. It is still to record.
 
 ## Screenshots
 
@@ -76,7 +73,7 @@ The brand is named once, under the frame 1 headline, never in a headline. The ex
 1. App Store Connect: register `com.berlinairlift.app` with the NFC Tag Reading capability, create the app record, put its Apple ID in `codemagic.yaml`.
 2. Google Play: create the app under the organization developer account, set it free.
 3. Codemagic: add this repo as an app, use the existing upload keystore (`cuecraft_android_upload`), add the Play service account (`google_play` group).
-4. Tag `v1.0.0` and push. Codemagic builds both, sends iOS to TestFlight and Android to internal testing as a draft.
+4. Start `ios-release` and `android-release` by hand in Codemagic. They also run on a `v*` tag, but a tag starts both at once, and an Android upload sends any change waiting in Play's Publishing overview for review.
 5. Install from TestFlight and from Play internal testing on real phones. Write a card with a blank EV1, brew with it, check it with "What's on this card?".
 6. Capture real screenshots and the App Review video from that session.
 7. Paste the listing, answer privacy and ratings from this file, attach the build.
