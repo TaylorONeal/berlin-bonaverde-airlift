@@ -89,7 +89,7 @@ Not sure about a card you already have? Hold it to your phone in **What's on thi
 
 ## Get the app
 
-Berlin Airlift is not in the App Store or Google Play yet. It is being tested on real machines first. Watch this repository for the release.
+Berlin Airlift is on [Google Play](https://play.google.com/store/apps/details?id=com.berlinairlift.app). It is not in the App Store yet.
 
 ## Questions
 
