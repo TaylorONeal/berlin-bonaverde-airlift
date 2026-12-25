@@ -27,12 +27,10 @@ npm test          # protocol golden tests, must pass before a PR
 
 | What | File |
 | --- | --- |
-| Current status, App Review history, open steps | [docs/HANDOFF.md](docs/HANDOFF.md) |
-| Every store build and its source commit | [docs/RELEASES.md](docs/RELEASES.md) |
 | Card format and proofs | [docs/NFC-PROTOCOL.md](docs/NFC-PROTOCOL.md) |
 | Cards to buy | [docs/CARDS.md](docs/CARDS.md) |
 | Look and screens | [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md), [docs/UX-SPEC.md](docs/UX-SPEC.md) |
-| Store text, review notes, screenshots | [store/](store/README.md) |
+| Store text and screenshots | [store/](store/README.md) |
 | Builds | `codemagic.yaml` |
 | Contributing | [CONTRIBUTING.md](CONTRIBUTING.md) |
 
@@ -42,7 +40,9 @@ Plain words a non-technical owner understands. No em dashes. Never describe the 
 
 ## Release
 
-`ios-release` uploads to TestFlight and `android-release` to a Play internal draft. Neither submits for review. Add a row to [docs/RELEASES.md](docs/RELEASES.md) with the commit you built from, and update [docs/HANDOFF.md](docs/HANDOFF.md) in the same change.
+`ios-release` uploads to TestFlight and `android-release` to a Play internal draft. Neither submits for review.
+
+Release plans, launch status and store review notes stay out of this repo. Keep it to code, owner docs and store listing text.
 
 ## Secrets
 

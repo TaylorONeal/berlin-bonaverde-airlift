@@ -53,7 +53,7 @@ Yes, turn on Start later and use the slider (Roast, grind and brew only; the mac
 A recent iPhone, or an Android phone with NFC (most from the last several years have it). One screen, no scrolling.
 
 **Is there an iPhone version?**
-Yes. The same app runs on iPhone and Android. It is not in the App Store or Google Play yet; it is being tested on real machines first.
+Yes. The same app runs on iPhone and Android. It is on Google Play, and not in the App Store yet.
 
 **What does Demo mode do?**
 It simulates card taps so you can learn or test the whole flow without cards or a machine. It is behind the gear in Config, clearly labelled, and it never writes a real card.
