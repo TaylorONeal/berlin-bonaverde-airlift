@@ -1,6 +1,6 @@
 # Handoff: Berlin Airlift store launch
 
-Written Nov 12, 2026 and updated Dec 24, 2026, so a fresh session can pick this up from this file alone.
+Written Nov 12, 2026 and updated Dec 25, 2026, so a fresh session can pick this up from this file alone.
 Private details (account names, ids, console pages) are in private notes kept outside the repo. Ask the maintainer for them before any store or CI step.
 
 ## What this is
@@ -17,13 +17,14 @@ Berlin Airlift is a free, open-source app (Apache 2.0) for owners of the Bonaver
 - Apple: bundle id registered with NFC Tag Reading. App Store Connect record "Berlin Airlift for Bonaverde". Its id is set in `codemagic.yaml`.
 - Google Play: app created. Store listing (text, icon, feature graphic, 8 screenshots) saved. App content all done: privacy policy, no ads, no sign-in, 18+, Data safety (no data), content rating (rated 3+), Advertising ID No, Government No, Financial and Health No, trader status set. Category Food & Drink. The dashboard setup checklist is complete.
 
-## Status on Dec 24, 2026
+## Status on Dec 25, 2026
 
-- Google Play: 1.0.2 (version code 6, the two-step card picker) is live in production since Nov 28. Managed publishing is off, so an approved update goes live by itself.
+- Google Play: 1.0.2 (version code 6, the two-step card picker) is live in production since Nov 28. Managed publishing is off, so an approved update goes live by itself. The full description with the two-step picker and Start later is live (checked Dec 25).
 - App Store: nothing is live yet. 1.0.1 (build 2) was rejected on Dec 4 (below). 1.0.2 (build 4, from main `76a22a4`, with both App Review fixes) is uploaded and processed in TestFlight. It is not attached to a version or submitted.
 - TestFlight has no internal tester group yet. Whoever films the review video needs one with their Apple ID in it.
 - Paste-ready App Review notes and the reply to Apple are in `store/apple/review/`. Their demo video parts are placeholders until a real video exists.
-- The maintainer can't film until about March 2027. The other route is a Bonaverde Berlin owner with an iPhone filming it from an external TestFlight build. A TestFlight build lasts 90 days, and from April 2027 new uploads need the iOS 27 SDK, so a March video may need a new build first.
+- The maintainer will film the video in March 2027. Build 4 expires in TestFlight about Mar 23, 2027, so film and resubmit by about Mar 16. A later video needs a new build first, and from April 2027 new uploads need the iOS 27 SDK. A Berlin owner filming from an external TestFlight build stays the fallback.
+- How to film it: [store/apple/review/video-shot-list.md](../store/apple/review/video-shot-list.md).
 
 ## App Review, December 2026
 
@@ -65,6 +66,6 @@ Build 1.0.2 (3) has neither code fix and has expired in TestFlight. Build 1.0.2 
 
 ## Next 3 steps
 
-1. With build 1.0.2 (4) from TestFlight, a blank MIFARE Ultralight EV1 card and the machine, write a card, read it back and brew with it. If that works, film Apple's demo video (iPhone, card and machine in frame) and capture real store screens in the same session.
+1. By about Mar 16, 2027, with build 1.0.2 (4) from TestFlight, a blank MIFARE Ultralight EV1 card and the machine, write a card, read it back and brew with it. If that works, film Apple's demo video (iPhone, card and machine in frame) and capture real store screens in the same session.
 2. Resubmit iOS 1.0.2 with the video link, the review notes and the reply in `store/apple/review/`.
-3. Paste the updated Play full description, then rebuild the store frames from real captures (`tools/store-screenshots`).
+3. Rebuild the store frames from real captures (`tools/store-screenshots`).
