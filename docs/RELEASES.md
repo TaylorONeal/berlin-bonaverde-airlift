@@ -29,4 +29,4 @@ Nothing is live yet.
 
 `codemagic.yaml` sets the build number itself: one more than the highest in TestFlight or on Play. Only the version (`version` in `app/app.json` and `app/package.json`) is set by hand.
 
-App Review history and the open steps are in [HANDOFF.md](HANDOFF.md).
+App Review history and the open steps are kept privately by the maintainer.
