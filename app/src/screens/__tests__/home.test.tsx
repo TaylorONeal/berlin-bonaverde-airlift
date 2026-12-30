@@ -85,3 +85,24 @@ it('shows the holding pattern while it waits for a card', async () => {
   await render(<HoldingPattern size={200} />);
   expect(screen.getByLabelText('Waiting for a card')).toBeTruthy();
 });
+
+it('keeps the reason a write failed in view on a short phone', async () => {
+  const RN = require('react-native');
+  const spy = jest.spyOn(RN, 'useWindowDimensions').mockReturnValue({ width: 320, height: 568, scale: 2, fontScale: 1 });
+  try {
+    await setup(fakeAdapter({ corruptPage: 7 }));
+    expect(screen.getByText(/One shot: roasts, grinds and brews/)).toBeTruthy();
+    await fireEvent.press(screen.getByText('Write a card'));
+    expect(await screen.findByText("The card didn't take it. Try again, or use another card.")).toBeTruthy();
+    expect(screen.queryByText(/One shot: roasts, grinds and brews/)).toBeNull();
+  } finally {
+    spy.mockRestore();
+  }
+});
+
+it('keeps the card description on a tall phone after a write', async () => {
+  await setup();
+  await fireEvent.press(screen.getByText('Write a card'));
+  expect(await screen.findByText('Full Pot card ready.')).toBeTruthy();
+  expect(screen.getByText(/One shot: roasts, grinds and brews/)).toBeTruthy();
+});

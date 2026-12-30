@@ -43,6 +43,8 @@ export const MAX_SCALE = { display: 1.2, control: 1.3, body: 1.6 } as const;
 
 /** Phones shorter than this (in points) get the compact home layout. */
 export const COMPACT_HEIGHT = 740;
+/** Below this width (the 320 pt phones), the bottom links tighten so all three fit on one row. */
+export const NARROW_WIDTH = 360;
 
 export const shadow = {
   shadowColor: color.walnut,

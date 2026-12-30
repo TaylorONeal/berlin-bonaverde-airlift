@@ -11,7 +11,7 @@ import { Grain } from '../ui/Grain';
 import { HoldingPattern } from '../ui/HoldingPattern';
 import { HoldButton } from '../ui/HoldButton';
 import { PressScale } from '../ui/Pressable';
-import { color, COMPACT_HEIGHT, MAX_SCALE, radius, shadow, space, touch, type } from '../ui/tokens';
+import { color, COMPACT_HEIGHT, MAX_SCALE, NARROW_WIDTH, radius, shadow, space, touch, type } from '../ui/tokens';
 import { summaryLine, summaryParts, templateFor } from './cardFor';
 import { OWNER_BADGE, WHAT_IT_IS } from '../content/help';
 import { CARD_ABOUT } from '../content/cards';
@@ -135,6 +135,11 @@ export function Home({ adapter, demo, onDemo, prefs, setPrefs, history, addHisto
   // Short phones (iPhone SE, small Androids) get tighter spacing and smaller display
   // words, so nothing in the middle is cut off. Taller phones keep the full layout.
   const compact = height < COMPACT_HEIGHT;
+  // Narrow phones (320 pt wide) keep the three links on one row, so More never drops off the screen.
+  const narrow = width < NARROW_WIDTH;
+  // On a short phone, the card's description steps aside while a card is being written or has
+  // just been written, so the result or the reason it failed is never cut off.
+  const showAbout = !compact || phase.kind === 'idle';
   const pad = compact ? { top: space.s, bottom: space.l } : { top: space.l, bottom: space.xxl };
   const buttonLabel = busy ? 'Hold a blank card to your phone' : phase.kind === 'done' ? 'Write another' : phase.kind === 'error' ? 'Try again' : 'Write a card';
   // The plane gets whatever height is left after the words, measured, and steps aside on short screens.
@@ -169,7 +174,7 @@ export function Home({ adapter, demo, onDemo, prefs, setPrefs, history, addHisto
           <Text style={styles.change} maxFontSizeMultiplier={MAX_SCALE.control}>Change</Text>
         </View>
       </PressScale>
-      {CARD_ABOUT[item.id] && (
+      {showAbout && CARD_ABOUT[item.id] && (
         <Text style={[styles.about, compact && styles.aboutCompact]} maxFontSizeMultiplier={MAX_SCALE.body}>{CARD_ABOUT[item.id]}</Text>
       )}
 
@@ -224,21 +229,21 @@ export function Home({ adapter, demo, onDemo, prefs, setPrefs, history, addHisto
         </ScrollView>
       </View>
 
-      <View style={[styles.bottom, compact && styles.bottomCompact, { paddingBottom: insets.bottom + (compact ? space.m : space.l) }]}>
+      <View style={[styles.bottom, compact && styles.bottomCompact, narrow && styles.bottomNarrow, { paddingBottom: insets.bottom + (compact ? space.m : space.l) }]}>
         {phase.kind === 'idle' && (
           <View style={styles.intro}>
             <Text style={styles.introTitle} maxFontSizeMultiplier={MAX_SCALE.body}>Fresh coffee, airlifted.</Text>
             <Text style={styles.whatItIs} maxFontSizeMultiplier={MAX_SCALE.body}>{WHAT_IT_IS}</Text>
           </View>
         )}
-        <View style={styles.quietRow}>
-          <PressScale onPress={() => setSheet('read')} disabled={busy} style={styles.quiet} accessibilityRole="button">
+        <View style={[styles.quietRow, narrow && styles.quietRowNarrow]}>
+          <PressScale onPress={() => setSheet('read')} disabled={busy} style={[styles.quiet, narrow && styles.quietNarrow]} accessibilityRole="button">
             <Text style={styles.quietText} maxFontSizeMultiplier={MAX_SCALE.control}>What's on this card?</Text>
           </PressScale>
-          <PressScale onPress={() => setSheet('help')} disabled={busy} style={styles.quiet} accessibilityRole="button" accessibilityLabel="Help">
+          <PressScale onPress={() => setSheet('help')} disabled={busy} style={[styles.quiet, narrow && styles.quietNarrow]} accessibilityRole="button" accessibilityLabel="Help">
             <Text style={styles.quietText} maxFontSizeMultiplier={MAX_SCALE.control}>Help</Text>
           </PressScale>
-          <PressScale onPress={() => setSheet('more')} disabled={busy} style={styles.quiet} accessibilityRole="button" accessibilityLabel="More">
+          <PressScale onPress={() => setSheet('more')} disabled={busy} style={[styles.quiet, narrow && styles.quietNarrow]} accessibilityRole="button" accessibilityLabel="More">
             <Text style={styles.quietText} maxFontSizeMultiplier={MAX_SCALE.control}>More</Text>
           </PressScale>
         </View>
@@ -313,12 +318,15 @@ const styles = StyleSheet.create({
   doneTitle: { ...type.title, fontSize: 28, lineHeight: 34, textAlign: 'center' },
   bottom: { paddingHorizontal: space.l, gap: space.m },
   bottomCompact: { gap: space.s },
+  bottomNarrow: { paddingHorizontal: space.m },
   primary: { minHeight: touch.primary, borderRadius: radius.pill, backgroundColor: color.verde, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.l, paddingVertical: space.s, ...shadow },
   primaryCompact: { minHeight: 76 },
   primaryBusy: { backgroundColor: color.verdeDeep },
   primaryText: { color: color.white, fontSize: 22, fontWeight: '800', textAlign: 'center' },
   change: { fontSize: 15, fontWeight: '800', color: color.white },
   quietRow: { flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'wrap', columnGap: space.s },
+  quietRowNarrow: { columnGap: 0 },
   quiet: { minHeight: 44, paddingHorizontal: space.s, justifyContent: 'center' },
+  quietNarrow: { paddingHorizontal: space.xs },
   quietText: { fontSize: 15, fontWeight: '600', color: color.bark },
 });
